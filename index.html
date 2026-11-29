@@ -1,93 +1,365 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ReverseRain · Independent game studio</title>
-<meta name="description" content="ReverseRain is an independent game studio. Our first game is Demolition Crew.">
-<meta name="theme-color" content="#15181d">
-<link rel="icon" type="image/png" href="demolition-crew/favicon.png">
-<style>
-:root{--bg:#f6f4ef;--paper:#fff;--ink:#1b1f24;--muted:#5d6570;--line:#e4e0d6;--accent:#ffb400;--link:#9a5b00;--chip:#fff6df;--head:#15181d;--head-ink:#f3f1ec;color-scheme:light}
-@media (prefers-color-scheme:dark){:root{--bg:#111317;--paper:#181b20;--ink:#e8e6e1;--muted:#a1a8b2;--line:#2a2f37;--link:#ffc53d;--chip:#262219;--head:#0b0d10;color-scheme:dark}}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:var(--link);text-underline-offset:2px}
-.top{position:sticky;top:0;z-index:5;background:var(--head);color:var(--head-ink);border-bottom:3px solid var(--accent)}
-.top-in{max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:12px;color:inherit;text-decoration:none;margin-right:auto}
-.brand img{width:40px;height:40px;border-radius:10px;display:block}
-.brand b{display:block;font-size:17px;letter-spacing:.2px;line-height:1.2}
-.brand span{display:block;font-size:12.5px;color:#aab1ba;line-height:1.2}
-.nav{display:flex;gap:6px}
-.nav a{color:#d8dbe0;text-decoration:none;font-size:14px;font-weight:600;padding:7px 12px;border-radius:999px}
-.nav a:hover{background:rgba(255,255,255,.08)}
-.nav a.on{background:var(--accent);color:#1b1500}
-.wrap{max-width:1080px;margin:0 auto;padding:32px 20px 48px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:40px;align-items:start}
-.toc{position:sticky;top:96px;font-size:14px}
-.toc p{margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.toc ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
-.toc a{display:block;padding:5px 0 5px 14px;margin-left:-2px;border-left:2px solid transparent;color:var(--muted);text-decoration:none;line-height:1.35}
-.toc a:hover{color:var(--ink);border-left-color:var(--accent)}
-.toc details{display:none}
-.doc{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:40px 48px;min-width:0}
-.doc h1{font-size:34px;line-height:1.15;margin:0 0 6px;letter-spacing:-.4px}
-.legal-meta{margin:0 0 22px;color:var(--muted);font-size:14px}
-.doc h2{font-size:20px;line-height:1.3;margin:36px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
-.doc h3{font-size:16px;margin:20px 0 4px}
-.doc p,.doc li{margin:8px 0}
-.doc ul{padding-left:22px}
-.doc li::marker{color:var(--accent)}
-.legal-summary{background:var(--chip);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:16px 20px;margin:24px 0 8px}
-.legal-summary-title{margin:0 0 4px!important;font-weight:700;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.legal-summary ul{margin:0}
-.legal-contact{background:var(--chip);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
-.foot{border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
-.foot-in{max-width:1080px;margin:0 auto;padding:22px 20px 32px;display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-between}
-.foot a{color:var(--muted)}
-.foot nav{display:flex;gap:18px;flex-wrap:wrap}
-.hero{max-width:720px;margin:0 auto;padding:56px 20px 24px;text-align:center}
-.hero img{width:112px;height:112px;border-radius:26px;box-shadow:0 12px 32px rgba(0,0,0,.18)}
-.hero h1{font-size:40px;letter-spacing:-.6px;margin:20px 0 6px}
-.hero .tag{font-size:18px;color:var(--muted);margin:0 0 20px}
-.badge{display:inline-block;background:var(--head);color:var(--head-ink);border-radius:999px;padding:8px 16px;font-weight:600;font-size:14px}
-.cards{max-width:720px;margin:0 auto;padding:16px 20px 56px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
-.card{display:block;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 20px;color:var(--ink);text-decoration:none}
-.card:hover{border-color:var(--accent)}
-.card b{display:block;font-size:16px}
-.card span{color:var(--muted);font-size:14px;overflow-wrap:anywhere}
-@media (max-width:860px){
-  .wrap{grid-template-columns:1fr;gap:16px;padding-top:20px}
-  .toc{position:static}
-  .toc>p,.toc>ol{display:none}
-  .toc details{display:block;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 16px}
-  .toc details summary{display:block;cursor:pointer;font-weight:700}
-  .toc details ol{margin-top:10px}
-  .doc{padding:26px 20px;border-radius:14px}
-  .doc h1{font-size:28px}
-}
-@media (max-width:520px){.brand span{display:none}.nav a{padding:6px 10px;font-size:13px}.hero h1{font-size:32px}}
-@media print{.top,.toc,.foot{display:none}.wrap{display:block;padding:0}.doc{border:0;padding:0}body{background:#fff}}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Sebinmon V R | Developer & AI Engineer</title>
+    <meta name="description" content="Sebinmon V R (ReverseRain): developer and AI engineer building AI products, web platforms, mobile apps and tools.">
+    <meta name="theme-color" content="#0c0c0b">
+    <script>
+        // Apply saved theme before first paint to avoid a flash
+        try { if (localStorage.getItem('portfolio-theme') === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) { }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="assets/styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+    <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+    </script>
 </head>
-<body>
-<header class="top"><div class="top-in">
-  <a class="brand" href="./"><img src="demolition-crew/icon.png" alt="" width="40" height="40"><div><b>ReverseRain</b><span>Game studio</span></div></a>
-  <nav class="nav" aria-label="Legal"><a href="demolition-crew/privacy-policy.html">Privacy</a><a href="demolition-crew/terms.html">Terms</a></nav>
-</div></header>
-<section class="hero">
-  <h1>ReverseRain</h1>
-  <p class="tag">An independent game studio from India, making mobile games that are easy to pick up and satisfying to play.</p>
-</section>
-<section class="cards" style="grid-template-columns:1fr">
-  <a class="card game" href="demolition-crew/"><img src="demolition-crew/icon.png" alt="" width="72" height="72"><div><b>Demolition Crew</b><span>Smash buildings block by block, sell the scrap and upgrade from a sledgehammer to a full implosion crew. Coming soon to Google Play.</span></div></a>
-  <a class="card" href="mailto:support.reverserain@gmail.com"><b>Contact</b><span>support.reverserain@gmail.com</span></a>
-</section>
-<style>.card.game{display:flex;gap:18px;align-items:center}.card.game img{width:72px;height:72px;border-radius:16px;flex:none}</style>
-<footer class="foot"><div class="foot-in">
-  <div>© 2026 ReverseRain. All rights reserved.</div>
-  <nav><a href="demolition-crew/privacy-policy.html">Privacy Policy</a><a href="demolition-crew/terms.html">Terms of Use</a><a href="mailto:support.reverserain@gmail.com">support.reverserain@gmail.com</a></nav>
-</div></footer>
+
+<body class="page-about">
+
+    <div class="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Navigation -->
+    <header class="site-nav">
+        <div class="nav-inner">
+            <a href="index.html" class="brand" aria-label="Sebinmon V R — home">
+                <span class="brand-mark">S</span>
+                <span class="brand-name">Sebinmon V R</span>
+            </a>
+
+            <nav class="nav-links" id="nav-links" aria-label="Primary">
+                <a href="index.html" class="active" aria-current="page">About</a>
+                <a href="apps.html">Apps</a>
+                <a href="ai.html">AI</a>
+                <a href="games.html">Games</a>
+                <a href="open-source.html">Open source</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="icon-btn theme-toggle" aria-label="Toggle dark / light mode">
+                    <i class='bx bx-sun'></i>
+                    <i class='bx bx-moon'></i>
+                </button>
+                <a href="#contact" class="nav-cta">Let's talk <i class='bx bx-right-arrow-alt'></i></a>
+                <button class="icon-btn menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+                    <span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="top">
+        <section class="hero">
+            <div class="hero-visual">
+                <canvas class="hero3d" data-set="home" aria-hidden="true"></canvas>
+                <img class="hero-sig" src="assets/signature.png" alt="" aria-hidden="true">
+            </div>
+
+            <div class="hero-copy wrap">
+                <p class="kicker">
+                    <span class="status-pill"><span class="pulse-dot"></span>Available for projects</span>
+                    <span class="mono">ReverseRain</span>
+                </p>
+
+                <h1 class="hero-title">
+                    <span class="line"><span>Developer</span></span>
+                    <span class="line"><span>&amp; <em>AI Engineer</em><span class="dot">.</span></span></span>
+                </h1>
+
+                <p class="hero-sub">I write clean code, build intelligent systems, apps and tools, and lead the team behind them.</p>
+
+                <div class="hero-cta"><a href="#work" class="btn btn-primary">See my work <i class='bx bx-down-arrow-alt'></i></a>
+                    <a href="#contact" class="btn btn-ghost">Contact me</a></div>
+            </div>
+        </section>
+
+        <!-- Stats -->
+        <section class="wrap" aria-label="At a glance">
+            <dl class="stats">
+                <div class="stat"><dt>Active products</dt><dd class="stat-num" data-count="6">0</dd></div>
+                <div class="stat"><dt>AI projects built</dt><dd class="stat-num" data-count="14" data-suffix="+">0</dd></div>
+                <div class="stat"><dt>PyPI libraries</dt><dd class="stat-num" data-count="2">0</dd></div>
+                <div class="stat"><dt>LLM providers used</dt><dd class="stat-num" data-count="5">0</dd></div>
+            </dl>
+        </section>
+
+        <!-- About -->
+        <section class="section wrap split" id="about">
+            <header class="split-label">
+                <span class="mono idx">01</span>
+                <h2>About</h2>
+            </header>
+
+            <div class="split-body">
+                <p class="statement" data-words>
+                    I turn business problems into working AI products. I like clean code, fast apps and AI that
+                    keeps working when something goes wrong.
+                </p>
+
+                <dl class="facts">
+                    <div class="fact reveal">
+                        <dt class="mono">Currently</dt>
+                        <dd>
+                            <strong>Team Lead &amp; AI Engineer</strong>
+                            <span>Leading the AI and proposal teams at Hamdaz Technologies, and building Hamdaz 2.0.</span>
+                        </dd>
+                    </div>
+                    <div class="fact reveal">
+                        <dt class="mono">Education</dt>
+                        <dd>
+                            <strong>B.Tech, AI &amp; Data Science</strong>
+                            <span>APJ Abdul Kalam Technological University · MES College of Engineering, Kuttippuram · 2020 — 2024</span>
+                        </dd>
+                    </div>
+                    <div class="fact reveal">
+                        <dt class="mono">Languages</dt>
+                        <dd>
+                            <strong>English · Hindi · Malayalam</strong>
+                            <span>I can lead client and team meetings in all three.</span>
+                        </dd>
+                    </div>
+                </dl>
+            </div>
+        </section>
+
+        <!-- Explore -->
+        <section class="section wrap" id="work">
+            <header class="section-head">
+                <div>
+                    <span class="mono idx">02</span>
+                    <h2>Explore my work</h2>
+                </div>
+            </header>
+            <div class="archive explore">
+                <a class="archive-row" href="apps.html">
+                    <span class="mono ar-date">06 products</span>
+                    <span class="ar-title">Apps</span>
+                    <span class="ar-desc">Business platforms, learning tools and mobile apps.</span>
+                    <i class='bx bx-right-arrow-alt'></i>
+                </a>
+                <a class="archive-row" href="ai.html">
+                    <span class="mono ar-date">09 projects</span>
+                    <span class="ar-title">AI projects</span>
+                    <span class="ar-desc">From an AI-native ERP to chatbots, computer vision and automation.</span>
+                    <i class='bx bx-right-arrow-alt'></i>
+                </a>
+                <a class="archive-row" href="games.html">
+                    <span class="mono ar-date">05 games</span>
+                    <span class="ar-title">Games</span>
+                    <span class="ar-desc">Casual 3D games for phones and the web.</span>
+                    <i class='bx bx-right-arrow-alt'></i>
+                </a>
+                <a class="archive-row" href="open-source.html">
+                    <span class="mono ar-date">02 libraries</span>
+                    <span class="ar-title">Open source</span>
+                    <span class="ar-desc">Python libraries on PyPI.</span>
+                    <i class='bx bx-right-arrow-alt'></i>
+                </a>
+            </div>
+        </section>
+
+        <section class="section wrap split" id="experience">
+            <header class="split-label">
+                <span class="mono idx">03</span>
+                <h2>Experience</h2>
+            </header>
+
+            <div class="split-body">
+                <div class="timeline">
+                    <article class="timeline-item open">
+                        <button class="timeline-head" aria-expanded="true">
+                            <span class="timeline-date mono">2025 — Now</span>
+                            <span class="timeline-main">
+                                <span class="timeline-role">Team Lead</span>
+                                <span class="timeline-company">Hamdaz Technologies · Abu Dhabi</span>
+                            </span>
+                            <i class='bx bx-plus timeline-icon'></i>
+                        </button>
+                        <div class="timeline-body">
+                            <ul>
+                                <li>Lead the AI and proposal engineering teams, delivering intelligent solutions and high-quality technical proposals.</li>
+                                <li>Own end-to-end delivery of AI projects, including the company's Hamdaz 2.0 ERP, and coordinate with stakeholders on proposal submissions.</li>
+                                <li>Mentor engineers, streamline workflows and keep technical output aligned with business goals.</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="timeline-item">
+                        <button class="timeline-head" aria-expanded="false">
+                            <span class="timeline-date mono">2025 — Now</span>
+                            <span class="timeline-main">
+                                <span class="timeline-role">AI Engineer</span>
+                                <span class="timeline-company">Hamdaz Technologies · Kozhikode</span>
+                            </span>
+                            <i class='bx bx-plus timeline-icon'></i>
+                        </button>
+                        <div class="timeline-body">
+                            <ul>
+                                <li>Developed and deployed AI/ML models for automation and decision support in business applications.</li>
+                                <li>Integrated AI into client and internal platforms — Microsoft 365, SharePoint, Zoho Books, Odoo and Moodle.</li>
+                                <li>Drove AI strategy and proof-of-concept work, growing AI adoption across the company.</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="timeline-item">
+                        <button class="timeline-head" aria-expanded="false">
+                            <span class="timeline-date mono">2024 — 2025</span>
+                            <span class="timeline-main">
+                                <span class="timeline-role">Administrative Coordinator</span>
+                                <span class="timeline-company">EazyCare Business Solutions · Kozhikode</span>
+                            </span>
+                            <i class='bx bx-plus timeline-icon'></i>
+                        </button>
+                        <div class="timeline-body">
+                            <ul>
+                                <li>Handled day-to-day admin work for a business-support company.</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="timeline-item">
+                        <button class="timeline-head" aria-expanded="false">
+                            <span class="timeline-date mono">2022 — 2024</span>
+                            <span class="timeline-main">
+                                <span class="timeline-role">Co-Founder &amp; Web Lead</span>
+                                <span class="timeline-company">CLUB.456 · Kerala</span>
+                            </span>
+                            <i class='bx bx-plus timeline-icon'></i>
+                        </button>
+                        <div class="timeline-body">
+                            <ul>
+                                <li>Co-founded a non-profit and ran its website and design.</li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <article class="timeline-item">
+                        <button class="timeline-head" aria-expanded="false">
+                            <span class="timeline-date mono">2023 — 2024</span>
+                            <span class="timeline-main">
+                                <span class="timeline-role">Student Partner</span>
+                                <span class="timeline-company">Internshala</span>
+                            </span>
+                            <i class='bx bx-plus timeline-icon'></i>
+                        </button>
+                        <div class="timeline-body">
+                            <ul>
+                                <li>Represented Internshala on campus and helped students find internships.</li>
+                            </ul>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section wrap split" id="skills">
+            <header class="split-label">
+                <span class="mono idx">04</span>
+                <h2>Toolkit</h2>
+            </header>
+
+            <div class="split-body">
+                <div class="skills">
+                    <div class="skill-group reveal">
+                        <h3><span>AI &amp; LLMs</span><span class="mono">12</span></h3>
+                        <ul>
+                            <li>OpenAI API &amp; Agents SDK</li><li>Anthropic Claude API</li>
+                            <li>Tool calling &amp; AI agents</li><li>Multi-provider LLM fallback</li>
+                            <li>Groq · Cerebras · OpenRouter</li><li>Local LLMs (Ollama, LM Studio)</li>
+                            <li>RAG &amp; vector search</li><li>Pinecone</li><li>LangChain</li>
+                            <li>Document AI (PDF / DOCX / Excel)</li><li>Vision extraction</li>
+                            <li>Machine &amp; Deep Learning</li>
+                        </ul>
+                    </div>
+                    <div class="skill-group reveal">
+                        <h3><span>Backend</span><span class="mono">11</span></h3>
+                        <ul>
+                            <li>Python</li><li>FastAPI</li><li>Flask</li><li>Pydantic</li>
+                            <li>SQLAlchemy (async)</li><li>Alembic</li><li>Node.js &amp; Express</li>
+                            <li>REST API design</li><li>JWT &amp; OAuth</li><li>Celery &amp; Redis</li><li>pytest</li>
+                        </ul>
+                    </div>
+                    <div class="skill-group reveal">
+                        <h3><span>Frontend &amp; Mobile</span><span class="mono">11</span></h3>
+                        <ul>
+                            <li>TypeScript</li><li>React</li><li>Next.js</li><li>Vite</li>
+                            <li>Tailwind CSS</li><li>TanStack Query</li><li>Radix UI</li><li>Recharts</li>
+                            <li>React Native &amp; Expo</li><li>EAS builds</li><li>Astro</li>
+                        </ul>
+                    </div>
+                    <div class="skill-group reveal">
+                        <h3><span>Data &amp; Cloud</span><span class="mono">09</span></h3>
+                        <ul>
+                            <li>PostgreSQL</li><li>Azure SQL / SQL Server</li><li>Azure Cosmos DB</li>
+                            <li>Firebase</li><li>Azure Container Apps</li><li>Azure Blob Storage</li>
+                            <li>Azure Static Web Apps</li><li>Docker</li><li>pandas</li>
+                        </ul>
+                    </div>
+                    <div class="skill-group reveal">
+                        <h3><span>Integrations</span><span class="mono">07</span></h3>
+                        <ul>
+                            <li>Microsoft Entra ID (SSO)</li><li>Microsoft Graph &amp; SharePoint</li>
+                            <li>Zoho Books</li><li>Google Workspace (Meet, Calendar, Drive)</li>
+                            <li>Odoo ERP</li><li>Moodle LMS</li><li>SAP Ariba</li>
+                        </ul>
+                    </div>
+                    <div class="skill-group reveal">
+                        <h3><span>Leadership</span><span class="mono">05</span></h3>
+                        <ul>
+                            <li>Team leadership</li><li>Mentoring</li><li>Technical proposals</li>
+                            <li>Stakeholder management</li><li>AI strategy &amp; PoCs</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer" id="contact">
+        <div class="wrap">
+            <span class="mono idx">05 — Contact</span>
+            <h2 class="footer-title">
+                Have a project in <em>mind?</em>
+            </h2>
+
+            <div class="footer-row">
+                <a href="mailto:sebinmonvr@gmail.com" class="footer-mail">
+                    sebinmonvr@gmail.com <i class='bx bx-right-arrow-alt'></i>
+                </a>
+                <button class="btn btn-ghost btn-sm" data-copy="sebinmonvr@gmail.com"><i class='bx bx-copy'></i> Copy</button>
+            </div>
+
+            <p class="footer-sub">AI products, platforms, apps, or a role you think I'd fit — my inbox is open.</p>
+
+            <div class="footer-bottom">
+                <p>&copy; <span class="year">2026</span> Sebinmon V R · ReverseRain</p>
+                <nav class="footer-links" aria-label="Social">
+                    <a href="https://github.com/Reverse-Rain" target="_blank" rel="noopener"><i class='bx bxl-github'></i> GitHub</a>
+                    <a href="https://www.linkedin.com/in/sebinmon-vr/" target="_blank" rel="noopener"><i class='bx bxl-linkedin'></i> LinkedIn</a>
+                    <a href="#top" class="to-top">Back to top <i class='bx bx-up-arrow-alt'></i></a>
+                </nav>
+            </div>
+        </div>
+    </footer>
+
+    
+
+    <div class="toast" role="status" aria-live="polite"></div>
+
+    <script src="assets/portfolio.js" defer></script>
+    <script type="module" src="assets/hero3d.js"></script>
 </body>
+
 </html>

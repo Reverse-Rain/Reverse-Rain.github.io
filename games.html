@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Games | Sebinmon V R</title>
+    <meta name="description" content="Casual 3D games by ReverseRain: Demolition Crew, Green Crew, Sea Crew and more.">
+    <meta name="theme-color" content="#0c0c0b">
+    <script>
+        // Apply saved theme before first paint to avoid a flash
+        try { if (localStorage.getItem('portfolio-theme') === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) { }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="assets/styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+    <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+    </script>
+</head>
+
+<body class="page-games">
+
+    <div class="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Navigation -->
+    <header class="site-nav">
+        <div class="nav-inner">
+            <a href="index.html" class="brand" aria-label="Sebinmon V R — home">
+                <span class="brand-mark">S</span>
+                <span class="brand-name">Sebinmon V R</span>
+            </a>
+
+            <nav class="nav-links" id="nav-links" aria-label="Primary">
+                <a href="index.html">About</a>
+                <a href="apps.html">Apps</a>
+                <a href="ai.html">AI</a>
+                <a href="games.html" class="active" aria-current="page">Games</a>
+                <a href="open-source.html">Open source</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="icon-btn theme-toggle" aria-label="Toggle dark / light mode">
+                    <i class='bx bx-sun'></i>
+                    <i class='bx bx-moon'></i>
+                </button>
+                <a href="#contact" class="nav-cta">Let's talk <i class='bx bx-right-arrow-alt'></i></a>
+                <button class="icon-btn menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+                    <span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="top">
+        <section class="hero">
+            <div class="hero-visual">
+                <canvas class="hero3d" data-set="games" aria-hidden="true"></canvas>
+                
+            </div>
+
+            <div class="hero-copy wrap">
+                <p class="kicker">
+                    <span class="status-pill"><span class="pulse-dot"></span>Available for projects</span>
+                    <span class="mono">Games · 05 titles</span>
+                </p>
+
+                <h1 class="hero-title">
+                    <span class="line"><span>The Crew</span></span>
+                    <span class="line"><span><em>series</em><span class="dot">.</span></span></span>
+                </h1>
+
+                <p class="hero-sub">Casual 3D games for phones and the web, built with Three.js: take something broken and slowly fix it.</p>
+
+                <div class="hero-cta"><a href="#work" class="btn btn-primary">See the games <i class='bx bx-down-arrow-alt'></i></a>
+                    <a href="#contact" class="btn btn-ghost">Contact me</a></div>
+            </div>
+        </section>
+
+        <section class="section wrap" id="work">
+            <header class="section-head">
+                <div>
+                    <span class="mono idx">01</span>
+                    <h2>Games <sup class="mono">(05)</sup></h2>
+                </div>
+            </header>
+            <div class="work-grid games-grid">
+                <article class="work-card game-card">
+                    <div class="wc-meta"><span class="mono">01</span><span class="status soon"><span class="pulse-dot"></span>Coming soon</span></div>
+                    <div class="game-head"><img src="demolition-crew/icon.png" alt="" width="72" height="72" loading="lazy"><h3 class="wc-title">Demolition Crew</h3></div>
+                    <p class="wc-summary">Smash buildings block by block, sell the scrap and upgrade from a sledgehammer to a full implosion crew.</p>
+                    <div class="wc-foot"><div class="tags"><span>Demolition · Upgrade</span></div><span class="game-links"><a href="demolition-crew/privacy-policy.html">Privacy</a><a href="demolition-crew/terms.html">Terms</a><a class="wc-arrow" href="demolition-crew/" aria-label="Demolition Crew game page"><i class='bx bx-right-arrow-alt'></i></a></span></div>
+                </article>
+                <article class="work-card game-card">
+                    <div class="wc-meta"><span class="mono">02</span><span class="status soon"><span class="pulse-dot"></span>Coming soon</span></div>
+                    <div class="game-head"><img src="green-crew/icon.png" alt="" width="72" height="72" loading="lazy"><h3 class="wc-title">Green Crew</h3></div>
+                    <p class="wc-summary">Turn a dead desert into a green oasis: fence the sand, catch the water, plant, and grow your crew.</p>
+                    <div class="wc-foot"><div class="tags"><span>Desert greening · Builder</span></div><span class="game-links"><a href="green-crew/privacy-policy.html">Privacy</a><a href="green-crew/terms.html">Terms</a><a class="wc-arrow" href="green-crew/" aria-label="Green Crew game page"><i class='bx bx-right-arrow-alt'></i></a></span></div>
+                </article>
+                <article class="work-card game-card">
+                    <div class="wc-meta"><span class="mono">03</span><span class="status soon"><span class="pulse-dot"></span>Coming soon</span></div>
+                    <div class="game-head"><img src="sea-crew/icon.png" alt="" width="72" height="72" loading="lazy"><h3 class="wc-title">Sea Crew</h3></div>
+                    <p class="wc-summary">The sea is full of plastic. Scoop it up by boat, sell it at the port, upgrade your fleet and turn the water clear again.</p>
+                    <div class="wc-foot"><div class="tags"><span>Ocean cleanup · Boats</span></div><span class="game-links"><a href="sea-crew/privacy-policy.html">Privacy</a><a href="sea-crew/terms.html">Terms</a><a class="wc-arrow" href="sea-crew/" aria-label="Sea Crew game page"><i class='bx bx-right-arrow-alt'></i></a></span></div>
+                </article>
+                <article class="work-card game-card">
+                    <div class="wc-meta"><span class="mono">04</span><span class="status soon"><span class="pulse-dot"></span>In development</span></div>
+                    <div class="game-head"><span class="game-ph" aria-hidden="true">SC</span><h3 class="wc-title">Snow Crew</h3></div>
+                    <p class="wc-summary">A 3D snow-clearing game.</p>
+                    <div class="wc-foot"><div class="tags"><span>Snow clearing</span></div></div>
+                </article>
+                <article class="work-card game-card">
+                    <div class="wc-meta"><span class="mono">05</span><span class="status soon"><span class="pulse-dot"></span>In development</span></div>
+                    <div class="game-head"><span class="game-ph" aria-hidden="true">SB</span><h3 class="wc-title">Scrapyard Boss</h3></div>
+                    <p class="wc-summary">A 3D scrapyard business sim for Steam and Google Play.</p>
+                    <div class="wc-foot"><div class="tags"><span>Business sim</span></div></div>
+                </article>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer" id="contact">
+        <div class="wrap">
+            <span class="mono idx">02 — Contact</span>
+            <h2 class="footer-title">
+                Have a project in <em>mind?</em>
+            </h2>
+
+            <div class="footer-row">
+                <a href="mailto:sebinmonvr@gmail.com" class="footer-mail">
+                    sebinmonvr@gmail.com <i class='bx bx-right-arrow-alt'></i>
+                </a>
+                <button class="btn btn-ghost btn-sm" data-copy="sebinmonvr@gmail.com"><i class='bx bx-copy'></i> Copy</button>
+            </div>
+
+            <p class="footer-sub">AI products, platforms, apps, or a role you think I'd fit — my inbox is open.</p>
+
+            <div class="footer-bottom">
+                <p>&copy; <span class="year">2026</span> Sebinmon V R · ReverseRain</p>
+                <nav class="footer-links" aria-label="Social">
+                    <a href="https://github.com/Reverse-Rain" target="_blank" rel="noopener"><i class='bx bxl-github'></i> GitHub</a>
+                    <a href="https://www.linkedin.com/in/sebinmon-vr/" target="_blank" rel="noopener"><i class='bx bxl-linkedin'></i> LinkedIn</a>
+                    <a href="#top" class="to-top">Back to top <i class='bx bx-up-arrow-alt'></i></a>
+                </nav>
+            </div>
+        </div>
+    </footer>
+
+    
+
+    <div class="toast" role="status" aria-live="polite"></div>
+
+    <script src="assets/portfolio.js" defer></script>
+    <script type="module" src="assets/hero3d.js"></script>
+</body>
+
+</html>
