@@ -1852,3 +1852,39 @@ a.archive-row {
         clip-path: none;
     }
 }
+
+/* Main page: ReverseRain in big letters */
+.page-about .hero-title {
+    font-size: clamp(5rem, 24vw, 9rem);
+    line-height: 0.86;
+    letter-spacing: -0.035em;
+}
+
+@media (min-width: 960px) {
+    .page-about .hero-title {
+        font-size: clamp(7rem, 13.5vw, 13rem);
+    }
+}
+
+/* Box rain (reverse digital rain made of small squares) behind the 3D mark */
+.hero-visual canvas.box-rain {
+    position: absolute;
+    inset: 0;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 140px);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 140px);
+    width: 100%;
+    height: 100%;
+    display: block;
+    opacity: 0;
+    transition: opacity 1.4s var(--ease);
+}
+
+.hero-visual canvas.box-rain.on {
+    opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-visual canvas.box-rain {
+        opacity: 1;
+    }
+}

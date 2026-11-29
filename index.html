@@ -17,7 +17,7 @@
         href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap"
         rel="stylesheet">
     <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
-    <link rel="stylesheet" href="assets/styles.css">
+    <link rel="stylesheet" href="assets/styles.css?v=4">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
     <script type="importmap">
@@ -61,6 +61,7 @@
     <main id="top">
         <section class="hero">
             <div class="hero-visual">
+                <canvas class="box-rain" aria-hidden="true"></canvas>
                 <canvas class="hero3d" data-set="home" aria-hidden="true"></canvas>
                 <img class="hero-sig" src="assets/signature.png?v=2" alt="" aria-hidden="true">
             </div>
@@ -365,6 +366,7 @@
     <div class="toast" role="status" aria-live="polite"></div>
 
     <script src="assets/portfolio.js" defer></script>
+    <script src="assets/rain.js" defer></script>
     <script type="module" src="assets/hero3d.js?v=3"></script>
 </body>
 
