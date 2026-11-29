@@ -1,5 +1,4 @@
-// Hero 3D: the red brand mark from the portrait, extruded in glossy 3D, inside a set of thin chrome
-// orbit rings with glowing beads running along them, and a few small floating objects.
+// Hero 3D: the red brand mark from the portrait, extruded in glossy 3D, on its own.
 // Transparent background so the page theme shows through.
 // Usage: <canvas class="hero3d" data-set="home|apps|ai|os|games"></canvas>
 import * as THREE from 'three';
@@ -12,14 +11,7 @@ const MOBILE = matchMedia('(pointer:coarse)').matches || innerWidth < 760;
 const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ACCENT = '#ff4b36';
 
-// Each page gets its own arrangement of rings: [radius, tiltX, tiltZ, speed, beads]
-const RINGS = {
-  home: [[2.55, 1.2, .35, .22, 3], [3.15, 1.45, -.5, -.16, 2], [3.75, .95, .9, .12, 2]],
-  apps: [[2.6, 1.35, -.25, .2, 2], [3.4, 1.1, .6, -.14, 3]],
-  ai: [[2.5, 1.0, .5, .26, 3], [3.0, 1.5, -.7, -.2, 2], [3.5, 1.25, .15, .15, 2], [4.0, .9, -.35, -.1, 1]],
-  os: [[2.7, 1.3, .45, .18, 2], [3.5, 1.0, -.55, -.12, 2]],
-  games: [[2.6, 1.15, -.4, .22, 3], [3.3, 1.4, .55, -.15, 2], [3.9, 1.0, 0, .1, 2]],
-}[SET] || [];
+const RINGS = [];
 
 function brandMark() {
   const s = new THREE.Shape();
@@ -58,7 +50,7 @@ function start() {
   const rim = new THREE.DirectionalLight(0xff4b36, 2.2); rim.position.set(-6, 2, -5); scene.add(rim);
 
   const rig = new THREE.Group(); scene.add(rig);
-  const mark = brandMark(); mark.scale.setScalar(1.05); rig.add(mark);
+  const mark = brandMark(); mark.scale.setScalar(1.25); rig.add(mark);
 
   // ---------- orbit rings with travelling beads ----------
   const chrome = new THREE.MeshPhysicalMaterial({ color: '#d9d6cf', metalness: 1, roughness: .22, envMapIntensity: 1.2 });
@@ -81,20 +73,20 @@ function start() {
 
   // ---------- small floating objects ----------
   const glossDark = new THREE.MeshPhysicalMaterial({ color: '#1c1c1b', roughness: .18, metalness: .1, clearcoat: 1, clearcoatRoughness: .08 });
-  const floaters = [
+  const floaters = [].concat([] && [
     [new THREE.SphereGeometry(.26, 48, 32), chrome, [-3.2, 1.6, .8]],
     [new RoundedBoxGeometry(.5, .5, .5, 6, .1), glossDark, [2.7, 2.0, -.6]],
     [new THREE.IcosahedronGeometry(.32, 0), new THREE.MeshPhysicalMaterial({ color: '#f1efe9', roughness: .3, metalness: 0, clearcoat: 1, flatShading: true }), [2.8, -1.8, .9]],
     [new THREE.TorusGeometry(.24, .08, 24, 64), glossDark, [-2.9, -1.9, -.4]],
     [new THREE.SphereGeometry(.14, 32, 24), new THREE.MeshPhysicalMaterial({ color: ACCENT, roughness: .25, clearcoat: 1 }), [-1.6, 2.6, -1.2]],
-  ].map(([geo, mat, p], i) => {
+  ].slice(0, 0)).map(([geo, mat, p], i) => {
     const m = new THREE.Mesh(geo, mat); m.position.set(...p);
     m.userData = { base: new THREE.Vector3(...p), ph: i * 1.7, rs: (i % 2 ? 1 : -1) * (.3 + i * .08) };
     rig.add(m); return m;
   });
 
   // ---------- rising particles (a small nod to the ReverseRain name) ----------
-  const N = MOBILE ? 140 : 260, pos = new Float32Array(N * 3), spd = new Float32Array(N);
+  const N = 0, pos = new Float32Array(N * 3), spd = new Float32Array(N);
   for (let i = 0; i < N; i++) { pos[i * 3] = (Math.random() - .5) * 14; pos[i * 3 + 1] = (Math.random() - .5) * 9; pos[i * 3 + 2] = (Math.random() - .5) * 8 - 1; spd[i] = .15 + Math.random() * .35; }
   const pg = new THREE.BufferGeometry(); pg.setAttribute('position', new THREE.BufferAttribute(pos, 3));
   const pmat = new THREE.PointsMaterial({ size: .035, color: '#a8a69f', transparent: true, opacity: .55, depthWrite: false, sizeAttenuation: true });
