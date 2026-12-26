@@ -154,12 +154,12 @@ void main() {
   var show; window.rrIntro = new Promise(function (ok) { show = ok; }); // portfolio.js holds the page's entrance until this resolves
 
   // ---------- timing (seconds) ----------
-  var LOCK = 1.42, GO = LOCK + .4, LAND = GO + .68, OPEN = .9, END = LAND - .08 + OPEN;
+  var LOCK = 1.95, GO = LOCK + .62, LAND = GO + .78, OPEN = 1.02, END = LAND - .08 + OPEN;
   var PI = Math.PI, TURN = PI * 1.25, POW = 2.4, W0 = TURN * POW / (LAND - LOCK); // the spin before the lock runs into the slowing spin after it
   var cl = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; }, mix = function (a, b, k) { return a + (b - a) * k; }, sm = function (a, b, x) { x = cl((x - a) / (b - a)); return x * x * (3 - 2 * x); };
   var io = function (x, p) { x = cl(x); return x < .5 ? Math.pow(2 * x, p) / 2 : 1 - Math.pow(2 - 2 * x, p) / 2; };
   var spin = function (t) { return t < LOCK ? W0 * (t - LOCK) : TURN * (1 - Math.pow(1 - cl((t - LOCK) / (LAND - LOCK)), POW)); };
-  var tilt = function (t) { return 1.22 * (1 - io((t - .55) / (LOCK + .22 - .55), 2.6)) - .1 * Math.sin(cl((t - LOCK - .1) / .4) * PI); };
+  var tilt = function (t) { return 1.22 * (1 - io((t - .8) / (LOCK + .22 - .8), 2.6)) - .1 * Math.sin(cl((t - LOCK - .1) / .4) * PI); };
 
   var W, H, unit, scale = 1, cap = 2.2e6, mark = null;
   function size(full) {
@@ -173,7 +173,7 @@ void main() {
 
   var heads = new Float32Array(24), tails = new Float32Array(24), rad = new Float32Array(8), fly = new Float32Array(40);
   function place(i, t) { // head of drop i in the logo's own plane; the third value is the height below it
-    var st = .06 + i * .075, s = cl((t - st) / (LOCK - st)), low = (H / 2 / unit + 1.4) / .9;
+    var st = .08 + i * .1, s = cl((t - st) / (LOCK - st)), low = (H / 2 / unit + 1.4) / .9;
     var a = i * PI / 4 + spin(t) - 1.5 * Math.pow(1 - s, 2), late = t - LOCK;
     var r = .7857 + 1.15 * Math.sin(PI * Math.pow(s, .8)) * (1 - .25 * s) - .45 * Math.pow(1 - s, 3);
     if (late > 0) r -= .075 * Math.exp(-8 * late) * Math.sin(19 * late);
@@ -187,7 +187,7 @@ void main() {
 
     if (!flying) for (i = 0; i < 8; i++) {
       var p = place(i, t), b = place(i, t - .016), lock = sm(.62, 1, p.s);
-      var vx = p.x - b.x, vy = p.y - b.y, vz = p.z - b.z, v = Math.hypot(vx, vy, vz) || 1, len = Math.min(1.25, .42 + v * 5.5);
+      var vx = p.x - b.x, vy = p.y - b.y, vz = p.z - b.z, v = Math.hypot(vx, vy, vz) || 1, len = Math.min(1.25, .42 + v * 7);
       var tr = Math.max(.01, .0893 + (p.r - .7857)), tx = mix(p.x - vx / v * len, tr * Math.sin(p.a), lock), ty = mix(p.y - vy / v * len, tr * Math.cos(p.a), lock), tz = mix(p.z - vz / v * len, 0, lock);
       heads.set([p.x, p.y * c - p.z * -s, -p.y * s + p.z * c], i * 3); tails.set([tx, ty * c - tz * -s, -ty * s + tz * c], i * 3);
       rad[i] = p.s <= 0 ? 0 : mix(.15, .2054, lock);
@@ -203,11 +203,11 @@ void main() {
 
     var late = t - LOCK;
     gl.uniform1f(U.uTilt, f);
-    gl.uniform1f(U.uBlend, .16 * sm(.5, 1.1, t) * (1 - sm(LOCK - .22, LOCK, t)));
-    gl.uniform1f(U.uFill, late < -.04 ? 0 : 2.4 * Math.pow(cl((late + .04) / .46), 1.25));
+    gl.uniform1f(U.uBlend, .16 * sm(.8, 1.5, t) * (1 - sm(LOCK - .22, LOCK, t)));
+    gl.uniform1f(U.uFill, late < -.04 ? 0 : 2.4 * Math.pow(cl((late + .04) / .52), 1.25));
     gl.uniform1f(U.uGlow, late < 0 ? .25 * sm(.7, LOCK, t) : Math.max(.25 * (1 - cl(late / .7)), Math.exp(-late * 5)));
-    gl.uniform1f(U.uRain, 620 * t + 260 * t * t); gl.uniform1f(U.uRainA, sm(0, .45, t) * (1 - sm(LOCK - .1, GO + .15, t)));
-    gl.uniform1f(U.uWave, late < 0 ? 0 : unit * (1.05 + 7.5 * (1 - Math.pow(1 - cl(late / .95), 2.2)))); gl.uniform1f(U.uWaveA, late < 0 ? 0 : Math.pow(1 - cl(late / .95), 1.6));
+    gl.uniform1f(U.uRain, 600 * t + 190 * t * t); gl.uniform1f(U.uRainA, sm(0, .45, t) * (1 - sm(LOCK - .1, GO + .15, t)));
+    gl.uniform1f(U.uWave, late < 0 ? 0 : unit * (1.05 + 7.5 * (1 - Math.pow(1 - cl(late / 1.1), 2.2)))); gl.uniform1f(U.uWaveA, late < 0 ? 0 : Math.pow(1 - cl(late / 1.1), 1.6));
     var op = t - LAND + .08, far = Math.hypot(W, H) + 90;
     gl.uniform3f(U.uOpen, mark ? mark.x : 0, mark ? mark.y : 0, op <= 0 ? 0 : far * (.35 * cl(op / OPEN) + .65 * io(op / OPEN, 2.2)));
     gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -251,5 +251,5 @@ void main() {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', soon); else soon();
   setTimeout(begin, 1200);
   // Whatever happens, never keep the page closed
-  (function guard(n) { setTimeout(function () { if (document.hidden) return guard(n); if (n) guard(n - 1); else end(); }, 1000); })(8);
+  (function guard(n) { setTimeout(function () { if (document.hidden) return guard(n); if (n) guard(n - 1); else end(); }, 1000); })(10);
 })();
