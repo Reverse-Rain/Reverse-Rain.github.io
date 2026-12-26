@@ -463,6 +463,16 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { threshold: 0.5 });
     document.querySelectorAll('.stat-num').forEach(c => counterObserver.observe(c));
 
+    // Website previews: load and play only while they are on screen
+    const previews = document.querySelectorAll('.site-shot video');
+    if (previews.length && !reduceMotion) {
+        const watch = new IntersectionObserver(es => es.forEach(e => {
+            if (e.isIntersecting) e.target.play().catch(() => { });
+            else e.target.pause();
+        }), { rootMargin: '120px' });
+        previews.forEach(v => { v.muted = true; watch.observe(v); });
+    }
+
     document.querySelectorAll('.year').forEach(y => { y.textContent = new Date().getFullYear(); });
 
     // =========================================================================
