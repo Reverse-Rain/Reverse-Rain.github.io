@@ -282,55 +282,9 @@ h3 em {
     position: fixed;
     inset: 0;
     z-index: 1000;
-    display: grid;
-    place-items: center;
-    overflow: hidden;
-    color: #f1efe9;
-}
-
-.intro-bg {
-    position: absolute;
-    inset: 0;
-    background: #0c0c0b;
-}
-
-.intro-x,
-.intro-y,
-.intro-spin {
-    position: relative;
-    width: clamp(132px, 20vmin, 176px);
-    aspect-ratio: 1;
-}
-
-.intro-spin svg {
-    position: absolute;
-    inset: 0;
     width: 100%;
     height: 100%;
-    overflow: visible;
-    fill: currentColor;
-}
-
-/* The menu logo appears at the moment the flying one lands on it */
-.intro-on .brand-mark {
-    visibility: hidden;
-}
-
-.intro-on:not(.intro-leave) .brand-name,
-.intro-on:not(.intro-leave) .nav-links,
-.intro-on:not(.intro-leave) .nav-actions {
-    opacity: 0;
-}
-
-.intro-leave .intro {
-    pointer-events: none;
-    color: var(--text);
-    transition: color 0.08s 0.51s; /* light theme: turns dark when the screen is half way, so it never fades into it */
-}
-
-.intro-leave .nav-links,
-.intro-leave .nav-actions {
-    transition: opacity 0.5s 0.45s;
+    display: block;
 }
 
 /* =========================================================================
@@ -620,6 +574,14 @@ h3 em {
     margin-top: clamp(1.25rem, 2.5vw, 2rem);
     font-size: clamp(1.02rem, 1.3vw, 1.15rem);
     color: var(--text-2);
+}
+
+.hero-sub strong {
+    display: block;
+    margin-bottom: 0.35rem;
+    color: var(--text);
+    font-weight: 500;
+    font-size: 1.15em;
 }
 
 .hero-cta {

@@ -119,7 +119,7 @@ function start() {
   const loop = () => {
     requestAnimationFrame(loop);
     const dt = Math.min(clock.getDelta(), .05);
-    if (!visible) return;
+    if (!visible || (window.rrIntroOn && canvas.classList.contains('on'))) return; // rests during the launch animation
     t += dt;
     const k = REDUCE ? .25 : 1;
     const sc = Math.min(scrollY / Math.max(1, innerHeight), 1.5);

@@ -88,7 +88,7 @@
   (function loop(now) {
     requestAnimationFrame(loop);
     var dt = Math.min((now - last) / 1000, .1); last = now;
-    if (!visible || document.hidden) return;
+    if (!visible || document.hidden || window.rrIntroOn) return;
     acc += dt; if (acc < 1 / 30) return; // ~30 fps is plenty
     frame(acc); acc = 0;
     if (!cv.classList.contains('on')) cv.classList.add('on');
