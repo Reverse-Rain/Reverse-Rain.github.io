@@ -947,18 +947,19 @@ h3 em {
 /* Latest work: a website with a small moving preview */
 .site-shot {
     display: block;
+    flex: none;
     margin: calc(clamp(1.25rem, 2.6vw, 2rem) * -1 + 10px);
     margin-bottom: 0.25rem;
     border-radius: 8px;
     overflow: hidden;
     background: #0d0d10;
-    aspect-ratio: 8 / 5;
 }
 
 .site-shot video {
     display: block;
     width: 100%;
-    height: 100%;
+    height: auto;
+    aspect-ratio: 8 / 5;
     object-fit: cover;
 }
 
