@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Websites | ReverseRain</title>
+    <meta name="description" content="3D websites, scroll animation and company websites designed and built by ReverseRain.">
+    <meta name="theme-color" content="#0c0c0b">
+    <link rel="icon" href="assets/icon-96.png?v=2" type="image/png" sizes="96x96">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+    <script>
+        // Apply saved theme before first paint to avoid a flash
+        try { if (localStorage.getItem('portfolio-theme') === 'light') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) { }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap"
+        rel="stylesheet">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="assets/styles.css?v=9">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+    <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+    </script>
+</head>
+
+<body class="page-web">
+
+    <div class="scroll-progress" aria-hidden="true"></div>
+
+    <!-- Navigation -->
+    <header class="site-nav">
+        <div class="nav-inner">
+            <a href="index.html" class="brand" aria-label="ReverseRain — home">
+                <svg class="brand-mark" viewBox="4 4 112 112" aria-hidden="true" focusable="false"><path id="rr-drop" d="M60 55C58.16 40.96 48.5 28.08 48.5 16A11.5 11.5 0 0 1 71.5 16C71.5 28.08 61.84 40.96 60 55Z"/><use href="#rr-drop" transform="rotate(45 60 60)"/><use href="#rr-drop" transform="rotate(90 60 60)"/><use href="#rr-drop" transform="rotate(135 60 60)"/><use href="#rr-drop" transform="rotate(180 60 60)"/><use href="#rr-drop" transform="rotate(225 60 60)"/><use href="#rr-drop" transform="rotate(270 60 60)"/><use href="#rr-drop" transform="rotate(315 60 60)"/></svg>
+                <span class="brand-name">ReverseRain</span>
+            </a>
+
+            <nav class="nav-links" id="nav-links" aria-label="Primary">
+                <a href="index.html">About</a>
+                <a href="apps.html">Apps</a>
+                <a href="web.html" class="active" aria-current="page">Web</a>
+                <a href="ai.html">AI</a>
+                <a href="games.html">Games</a>
+                <a href="open-source.html">Open source</a>
+            </nav>
+
+            <div class="nav-actions">
+                <button class="icon-btn theme-toggle" aria-label="Toggle dark / light mode">
+                    <i class='bx bx-sun'></i>
+                    <i class='bx bx-moon'></i>
+                </button>
+                <a href="#contact" class="nav-cta">Let's talk <i class='bx bx-right-arrow-alt'></i></a>
+                <button class="icon-btn menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+                    <span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main id="top">
+        <section class="hero">
+            <div class="hero-visual">
+                <canvas class="box-rain" aria-hidden="true"></canvas>
+                <canvas class="hero3d" data-set="apps" aria-hidden="true"></canvas>
+                
+            </div>
+
+            <div class="hero-copy wrap">
+                <p class="kicker">
+                    <span class="status-pill"><span class="pulse-dot"></span>Available for projects</span>
+                    <span class="mono">Web · 03 websites</span>
+                </p>
+
+                <h1 class="hero-title">
+                    <span class="line"><span>Websites built</span></span>
+                    <span class="line"><span><em>to stand out</em><span class="dot">.</span></span></span>
+                </h1>
+
+                <p class="hero-sub">3D websites, scroll animation and company websites, designed and built from the first idea to launch.</p>
+
+                <div class="hero-cta"><a href="#work" class="btn btn-primary">See the websites <i class='bx bx-down-arrow-alt'></i></a>
+                    <a href="#contact" class="btn btn-ghost">Contact me</a></div>
+            </div>
+        </section>
+
+        <section class="section wrap" id="work">
+            <header class="section-head">
+                <div>
+                    <span class="mono idx">01</span>
+                    <h2>Websites <sup class="mono">(03)</sup></h2>
+                </div>
+            </header>
+            <div class="work-grid">
+                <a class="work-card site-card" href="https://reverse-rain.github.io/sharp-hd-elevators/v2/" target="_blank" rel="noopener">
+                    <span class="site-shot"><video poster="assets/work/sharp-hd.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" width="1120" height="700"><source src="assets/work/sharp-hd.mp4" type="video/mp4"></video></span>
+                    <span class="wc-meta"><span class="mono">01</span><span class="mono">Website design</span><span class="mono">Dec 2026</span></span>
+                    <h3 class="wc-title">SHARP HD Elevators</h3>
+                    <p class="wc-summary">A 3D website for an elevator company. As visitors scroll, the lift travels from floor to floor and its doors open on each section.</p>
+                    <span class="wc-foot"><span class="tags"><span>3D website</span><span>Three.js</span><span>WebGL</span></span><span class="wc-arrow"><i class='bx bx-right-arrow-alt'></i></span></span>
+                </a>
+                <a class="work-card site-card" href="https://reverse-rain.github.io/forgeline/v2/" target="_blank" rel="noopener">
+                    <span class="site-shot"><video poster="assets/work/forgeline.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" width="1120" height="700"><source src="assets/work/forgeline.mp4" type="video/mp4"></video></span>
+                    <span class="wc-meta"><span class="mono">02</span><span class="mono">Website design</span><span class="mono">Dec 2026</span></span>
+                    <h3 class="wc-title">Forgeline Global</h3>
+                    <p class="wc-summary">A website for an industrial supplier in Saudi Arabia, with scenes that move as you scroll.</p>
+                    <span class="wc-foot"><span class="tags"><span>Scroll animation</span><span>GSAP</span><span>Canvas</span></span><span class="wc-arrow"><i class='bx bx-right-arrow-alt'></i></span></span>
+                </a>
+                <article class="work-card span-full" data-id="realestate" tabindex="0" role="button" aria-label="Real-Estate Developer Website — details">
+                    <div class="wc-meta"><span class="mono">03</span><span class="mono">Company website</span><span class="mono">Sep 2026 — Present</span></div>
+                    <h3 class="wc-title">Real-Estate Developer Website</h3>
+                    <p class="wc-summary">A fast website for a real-estate company in the UAE, with its services, projects and leadership.</p>
+                    <div class="wc-foot"><div class="tags"><span>Company website</span><span>Astro</span><span>Tailwind v4</span></div><span class="wc-arrow"><i class='bx bx-right-arrow-alt'></i></span></div>
+                </article>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer" id="contact">
+        <div class="wrap">
+            <span class="mono idx">02 — Contact</span>
+            <h2 class="footer-title">
+                Got a project? <em>Let&#39;s talk.</em>
+            </h2>
+
+            <div class="footer-row">
+                <a href="mailto:support.reverserain@gmail.com" class="footer-mail">
+                    support.reverserain@gmail.com <i class='bx bx-right-arrow-alt'></i>
+                </a>
+                <button class="btn btn-ghost btn-sm" data-copy="support.reverserain@gmail.com"><i class='bx bx-copy'></i> Copy</button>
+            </div>
+
+            <p class="footer-sub">Need a website? Tell me about your business and what the website should do, and I will reply with a plan.</p>
+
+            <div class="footer-bottom">
+                <p>&copy; <span class="year">2026</span> ReverseRain</p>
+                <nav class="footer-links" aria-label="Social">
+                    <a href="https://github.com/Reverse-Rain" target="_blank" rel="noopener"><i class='bx bxl-github'></i> GitHub</a>
+                    <a href="https://www.linkedin.com/in/sebinmon-vr/" target="_blank" rel="noopener"><i class='bx bxl-linkedin'></i> LinkedIn</a>
+                    <a href="#top" class="to-top">Back to top <i class='bx bx-up-arrow-alt'></i></a>
+                </nav>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Project modal -->
+    <dialog class="project-modal" aria-labelledby="modal-title">
+        <button class="modal-close icon-btn" aria-label="Close"><i class='bx bx-x'></i></button>
+        <div class="modal-body">
+            <div class="modal-meta"><span class="mono modal-date"></span><span class="modal-status"></span></div>
+            <h3 id="modal-title"></h3>
+            <p class="modal-summary"></p>
+            <div class="modal-flow"></div>
+            <h6 class="mono">Highlights</h6>
+            <ul class="ticks modal-features"></ul>
+            <h6 class="mono">Stack</h6>
+            <div class="tags modal-tags"></div>
+        </div>
+    </dialog>
+
+    <div class="toast" role="status" aria-live="polite"></div>
+
+    <script src="assets/portfolio.js?v=3" defer></script>
+    <script src="assets/rain.js?v=2" defer></script>
+    <script type="module" src="assets/hero3d.js?v=4"></script>
+</body>
+
+</html>
