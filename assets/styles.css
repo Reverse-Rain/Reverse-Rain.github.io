@@ -315,18 +315,10 @@ h3 em {
 }
 
 .brand-mark {
-    display: grid;
-    place-items: center;
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    background: var(--accent);
-    color: #fff;
-    font-family: var(--serif);
-    font-style: italic;
-    font-size: 1.35rem;
-    line-height: 1;
-    padding-top: 2px;
+    flex: none;
+    width: 32px;
+    height: 32px;
+    fill: currentColor;
 }
 
 .nav-links {
