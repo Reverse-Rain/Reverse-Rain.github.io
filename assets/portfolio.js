@@ -461,7 +461,8 @@ document.addEventListener('DOMContentLoaded', () => {
             requestAnimationFrame(step);
         });
     }, { threshold: 0.5 });
-    document.querySelectorAll('.stat-num').forEach(c => counterObserver.observe(c));
+    const startCounters = () => document.querySelectorAll('.stat-num').forEach(c => counterObserver.observe(c));
+    if (window.rrIntro) window.rrIntro.then(startCounters); else startCounters();
 
     // Website previews: load and play only while they are on screen
     const previews = document.querySelectorAll('.site-shot video');
@@ -481,12 +482,14 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!hasGsap || reduceMotion) return;
     gsap.registerPlugin(ScrollTrigger);
 
-    gsap.timeline({ defaults: { ease: 'power4.out' } })
+    // On the home page this waits for the launch animation (intro.js)
+    const entrance = gsap.timeline({ paused: !!window.rrIntro, defaults: { ease: 'power4.out' } })
         .from('.hero .kicker', { y: 14, opacity: 0, duration: 0.7 })
         .from('.hero-title .line > span', { yPercent: 110, duration: 1.1, stagger: 0.1 }, '-=0.4')
         .from('.hero-visual', { scale: 1.06, opacity: 0, duration: 1.8, ease: 'expo.out' }, 0.1)
         .from('.hero-sub, .hero-cta', { y: 18, opacity: 0, duration: 0.7, stagger: 0.08 }, '-=1.1')
         .from('.stats .stat', { y: 18, opacity: 0, duration: 0.6, stagger: 0.07 }, '-=0.7');
+    if (window.rrIntro) window.rrIntro.then(() => entrance.play());
 
     gsap.utils.toArray('.section-head, .split-label, .sub-head').forEach(head => {
         gsap.from(head.children, {
